@@ -1,6 +1,6 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 
 function Product() {
 	const { id } = useParams();
@@ -11,18 +11,14 @@ function Product() {
 		axios.get(`https://dummyjson.com/products/${id}`).then((result) => {
 			setProduct(result.data);
 		});
-	}, []);
+	}, [id]);
 
 	return product.length == 0 ? null : (
 		<div>
 			<div className="container">
 				<div className="row">
 					<div className="col-md-6">
-						<img
-							className="w-100"
-							src={product.images[0]}
-							alt={`${product.title}'s image`}
-						/>
+						<img className="w-100" src={product.images[0]} alt={`${product.title}`} />
 					</div>
 					<div className="col-md-6 text-center">
 						<h2 className="mt-5">{product.title}</h2>

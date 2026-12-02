@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "../Home/Navbar";
 import axios from "axios";
-import { Link, NavLink } from "react-router";
+import { Link } from "react-router";
 
 function AllProducts() {
 	const [data, setData] = useState([]);
@@ -31,7 +30,7 @@ function AllProducts() {
 			<div className="container">
 				<div className="row">
 					{data.map((product) => {
-						return search == "" ? (
+						return search === "" ? (
 							<div className="col-md-4 text-center mb-5">
 								<img
 									className="w-100"
